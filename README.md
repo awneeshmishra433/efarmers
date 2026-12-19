@@ -4,11 +4,23 @@ A full-stack MERN e-commerce platform that connects farmers directly with buyers
 
 The project is split into three independent apps that share one backend:
 
-| App | Description |
-|---|---|
-| `frontend` | Customer-facing storefront — browsing, cart, checkout, schemes, auth |
-| `admin` | Admin dashboard — product, inventory, and order management |
-| `backend` | REST API — auth, products, cart, orders, and payments |
+| App | Description | Live URL | Hosting |
+|---|---|---|---|
+| `frontend` | Customer-facing storefront — browsing, cart, checkout, schemes, auth | [efarmers-three.vercel.app](https://efarmers-three.vercel.app/) | Vercel |
+| `admin` | Admin dashboard — product, inventory, and order management | [efarmers-admin.vercel.app](https://efarmers-admin.vercel.app/) | Vercel |
+| `backend` | REST API — auth, products, cart, orders, and payments | [efarmers-vosz.onrender.com](https://efarmers-vosz.onrender.com/) | Render |
+
+> **Note:** The backend runs on Render's free tier, so the first request after a period of inactivity may take ~30 seconds to wake up.
+
+---
+
+## 🌐 Live Deployment
+
+- **Storefront:** https://efarmers-three.vercel.app/
+- **Admin Dashboard:** https://efarmers-admin.vercel.app/
+- **Backend API:** https://efarmers-vosz.onrender.com/
+
+Pushes to `main` automatically redeploy the affected apps on **Vercel** (`frontend`, `admin`) and **Render** (`backend`).
 
 ---
 
@@ -61,7 +73,8 @@ The project is split into three independent apps that share one backend:
 
 - **Direct farmer-to-buyer marketplace** — seeds, fertilizers & pesticides, and fresh produce (cereals, vegetables), listed without intermediaries
 - **Government Schemes & Subsidies** — browse active schemes like PM-KISAN, Pradhan Mantri Fasal Bima Yojana, Agriculture Infrastructure Fund, and PM-RKVY, with details, applications, and downloadable info
-- **JWT-based authentication** — separate token flows for regular users and admins, with password change/reset support
+- **JWT-based authentication** — separate token flows for regular users and admins (7-day expiry, structured admin payload), with password change/reset support
+- **CORS-restricted API** — backend accepts requests only from configured frontend and admin origins with credentials enabled
 - **Product catalog** — category filters, search, ratings, and related product suggestions
 - **Cart & checkout** — persistent per-user cart with add/update/fetch endpoints
 - **Multiple payment options** — Cash on Delivery, Stripe, and Razorpay, with server-side order verification for both gateways
@@ -91,7 +104,9 @@ The project is split into three independent apps that share one backend:
 - Vitest + Supertest + mongodb-memory-server for testing
 
 **Deployment**
-- Configured for Vercel (`vercel.json` present in each app)
+- **Frontend & Admin:** Vercel (`vercel.json` SPA rewrites)
+- **Backend:** Render (Node web service; `Dockerfile` also included for container deployments)
+- **Database & Media:** MongoDB Atlas & Cloudinary
 
 ---
 
@@ -169,10 +184,11 @@ cd backend
 npm install
 ```
 
-Create a `.env` file in `backend/` with:
+Create a `.env` file in `backend/` (see `backend/.env.example`) with:
 ```env
 PORT=4000
-MONGODB_URI=your_mongodb_connection_string
+# Omit '/ecommerce' and query parameters — backend/config/mangodb.js appends '/ecommerce' automatically
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>
 JWT_SECRET=your_jwt_secret
 ADMIN_EMAIL=your_admin_email
 ADMIN_PASSWORD=your_admin_password
@@ -182,6 +198,8 @@ CLOUDINARY_SECRET_KEY=your_cloudinary_secret_key
 STRIPE_SECRET_KEY=your_stripe_secret_key
 RAZORPAY_KEY_ID=your_razorpay_key_id
 RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+FRONTEND_URL=http://localhost:5173
+ADMIN_URL=http://localhost:5174
 ```
 
 Run the API:
