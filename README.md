@@ -27,45 +27,19 @@ Pushes to `main` automatically redeploy the affected apps on **Vercel** (`fronte
 ## 📸 Preview
 
 **Home**
-![Home page](screenshots/01-home.png)
-<img width="1727" height="902" alt="Screenshot 2026-09-16 233925" src="https://github.com/user-attachments/assets/21c8d1b0-d635-46c6-8430-6850d023a35c" />
-
-
-**Deals & Latest Collections**
-![Deals and collections](screenshots/02-home-deals-collections.png)
-<img width="1737" height="905" alt="Screenshot 2026-09-16 233946" src="https://github.com/user-attachments/assets/be463744-61e3-4815-b092-c67eb2bc43b6" />
-
-
+![Home page](screenshots/01-home.jpg)
 
 **Product Catalog**
-![Collection page](screenshots/04-collection.png)
-<img width="1742" height="891" alt="Screenshot 2026-09-16 234028" src="https://github.com/user-attachments/assets/c0d38cd1-2497-4de7-833c-b10333b0f1ae" />
-
+![Collection page](screenshots/02-collection.jpg)
 
 **Government Schemes**
-![Government schemes page](screenshots/05-schemes.png)
-<img width="1702" height="900" alt="Screenshot 2026-09-16 234044" src="https://github.com/user-attachments/assets/a03d86dd-1337-4542-b6df-46331b2b55ca" />
+![Government schemes page](screenshots/03-schemes.png)
 
+**Subsidy Details**
+![Subsidy details page](screenshots/04-subsidies.png)
 
-**About Us**
-![About page](screenshots/06-about.png)
-<img width="1807" height="887" alt="Screenshot 2026-09-16 234056" src="https://github.com/user-attachments/assets/3c0b4234-64b9-47f5-81c8-60c8b917e5ff" />
-
-
-**Our Team**
-![Team section](screenshots/07-team.png)
-<img width="1777" height="888" alt="Screenshot 2026-09-16 234116" src="https://github.com/user-attachments/assets/ba4641d4-1d8b-4a74-8895-181c44496e9d" />
-
-
-**Contact**
-![Contact page](screenshots/08-contact.png)
-<img width="1748" height="878" alt="Screenshot 2026-09-16 234131" src="https://github.com/user-attachments/assets/750867bd-39ec-4a12-bd36-d601bee8f282" />
-
-
-**Footer**
-![Footer](screenshots/03-footer.png)
-<img width="1825" height="892" alt="Screenshot 2026-09-16 234008" src="https://github.com/user-attachments/assets/189d85b5-d6c4-443b-a9f6-de9460483cac" />
-
+**Cart & Promo Checkout**
+![Shopping cart page](screenshots/05-cart.png)
 
 ---
 
